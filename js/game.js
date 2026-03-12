@@ -53,6 +53,35 @@ class Game {
         }
     }
 
+    isMobileDevice() {
+        // Check for mobile/tablet indicators
+        const userAgent = navigator.userAgent || navigator.vendor || window.opera;
+        
+        // Check for touch capability
+        const hasTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+        
+        // Check for mobile user agent patterns
+        const mobilePatterns = [
+            /android/i,
+            /webos/i,
+            /iphone/i,
+            /ipad/i,
+            /ipod/i,
+            /blackberry/i,
+            /windows phone/i,
+            /mobile/i,
+            /tablet/i
+        ];
+        
+        const isMobileUA = mobilePatterns.some(pattern => pattern.test(userAgent));
+        
+        // Check screen size (tablets and phones are typically smaller)
+        const isSmallScreen = window.innerWidth <= 1024;
+        
+        // Consider it mobile if: has touch AND (is mobile UA OR small screen)
+        return hasTouch && (isMobileUA || isSmallScreen);
+    }
+
     bindEvents() {
         // Keyboard
         window.addEventListener('keydown', e => {
@@ -79,9 +108,15 @@ class Game {
     initTouchControls() {
         const touchControls = document.getElementById('touch-controls');
         
-        // Show touch controls on mobile
-        if ('ontouchstart' in window || navigator.maxTouchPoints > 0) {
+        // Detect device type
+        const isMobile = this.isMobileDevice();
+        
+        // Show touch controls only on mobile/tablet devices
+        if (isMobile) {
             touchControls.classList.add('active');
+            console.log('Mobile device detected - Touch controls enabled');
+        } else {
+            console.log('Desktop detected - Keyboard controls enabled');
         }
         
         // Touch button mappings
