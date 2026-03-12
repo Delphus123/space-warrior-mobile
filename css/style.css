@@ -12,6 +12,7 @@ body {
     min-height: 100vh;
     font-family: 'Courier New', monospace;
     overflow: hidden;
+    touch-action: none;
 }
 
 #game-container {
@@ -122,4 +123,54 @@ button:hover {
     background: #00ff88;
     color: #000;
     box-shadow: 0 0 20px #00ff88;
+}
+
+/* Responsive */
+@media (max-width: 850px) {
+    #game-container {
+        width: 100vw;
+        height: 75vw;
+        max-height: 100vh;
+        border-width: 2px;
+    }
+    
+    .screen h1 {
+        font-size: 32px;
+    }
+    
+    .screen p {
+        font-size: 14px;
+    }
+    
+    #score-display, #lives-display, #level-display {
+        font-size: 12px;
+    }
+    
+    .controls {
+        font-size: 11px;
+    }
+    
+    button {
+        font-size: 14px;
+        padding: 10px 25px;
+    }
+}
+
+@media (max-width: 480px) {
+    #game-container {
+        border: none;
+        box-shadow: none;
+    }
+    
+    .screen h1 {
+        font-size: 24px;
+    }
+    
+    #ui-overlay {
+        padding: 8px 12px;
+    }
+    
+    #score-display, #lives-display, #level-display {
+        font-size: 10px;
+    }
 }

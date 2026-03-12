@@ -54,6 +54,7 @@ class Game {
     }
 
     bindEvents() {
+        // Keyboard
         window.addEventListener('keydown', e => {
             this.keys[e.code] = true;
             
@@ -70,6 +71,69 @@ class Game {
         window.addEventListener('keyup', e => {
             this.keys[e.code] = false;
         });
+        
+        // Touch controls
+        this.initTouchControls();
+    }
+
+    initTouchControls() {
+        const touchControls = document.getElementById('touch-controls');
+        
+        // Show touch controls on mobile
+        if ('ontouchstart' in window || navigator.maxTouchPoints > 0) {
+            touchControls.classList.add('active');
+        }
+        
+        // Touch button mappings
+        const buttonMappings = {
+            'btn-up': 'KeyW',
+            'btn-down': 'KeyS', 
+            'btn-left': 'KeyA',
+            'btn-right': 'KeyD',
+            'btn-fire': 'Space'
+        };
+        
+        // Add touch events
+        Object.entries(buttonMappings).forEach(([id, key]) => {
+            const btn = document.getElementById(id);
+            if (!btn) return;
+            
+            // Touch start
+            btn.addEventListener('touchstart', e => {
+                e.preventDefault();
+                this.keys[key] = true;
+                btn.classList.add('active');
+                
+                if (key === 'Space' && this.running && !this.paused) {
+                    this.shoot();
+                }
+                
+                // Resume on tap if paused
+                if (this.paused) {
+                    this.togglePause();
+                }
+            });
+            
+            // Touch end
+            btn.addEventListener('touchend', e => {
+                e.preventDefault();
+                this.keys[key] = false;
+                btn.classList.remove('active');
+            });
+            
+            // Touch cancel
+            btn.addEventListener('touchcancel', e => {
+                this.keys[key] = false;
+                btn.classList.remove('active');
+            });
+        });
+        
+        // Prevent default touch behavior
+        document.body.addEventListener('touchmove', e => {
+            if (this.running) {
+                e.preventDefault();
+            }
+        }, { passive: false });
     }
 
     start() {
